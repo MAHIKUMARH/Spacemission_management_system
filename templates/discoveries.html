@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Discoveries</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/super_ui.css') }}">
+</head>
+
+<body>
+
+<div class="page-header">
+  <h1>🔬 Mission Discoveries</h1>
+  <p>Scientific and technical discoveries from space missions</p>
+</div>
+
+<!-- ADD DISCOVERY -->
+<div class="glass-card add-discovery">
+  <h2>➕ Add New Discovery</h2>
+
+  <form method="POST" class="discovery-form">
+    <input type="text" name="title" placeholder="Discovery Title" required>
+
+    <select name="mission_id" required>
+      <option value="">Select Mission</option>
+      {% for m in missions %}
+        <option value="{{ m.mission_id }}">{{ m.name }}</option>
+      {% endfor %}
+    </select>
+
+    <select name="officer_id" required>
+      <option value="">Select Officer</option>
+      {% for o in officers %}
+        <option value="{{ o.officer_id }}">{{ o.name }}</option>
+      {% endfor %}
+    </select>
+
+    <button type="submit">Add Discovery</button>
+  </form>
+</div>
+
+<!-- DISCOVERIES GRID -->
+<div class="discoveries-grid">
+
+{% for d in discoveries %}
+  <div class="discovery-card">
+    <h3>{{ d.title }}</h3>
+
+    <p><strong>Mission:</strong> {{ d.mission }}</p>
+    <p><strong>Officer:</strong> {{ d.officer }}</p>
+    <p class="date">📅 {{ d.discovery_date }}</p>
+  </div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>

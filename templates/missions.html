@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Missions</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/super_ui.css') }}">
+</head>
+
+<body>
+
+<div class="page-header">
+  <h1>🚀 Mission Control – Missions</h1>
+  <p>Manage upcoming, ongoing, and completed space missions</p>
+</div>
+
+<!-- ADD MISSION -->
+<div class="glass-card add-mission">
+  <h2>➕ Add New Mission</h2>
+
+  <form method="POST" class="mission-form">
+    <input type="text" name="name" placeholder="Mission Name" required>
+
+    <select name="status" required>
+      <option value="">Select Status</option>
+      <option value="UPCOMING">Upcoming</option>
+      <option value="ONGOING">Ongoing</option>
+      <option value="COMPLETED">Completed</option>
+    </select>
+
+    <input type="text" name="payload" placeholder="Payload Details">
+
+    <button type="submit">Add Mission</button>
+  </form>
+</div>
+
+<!-- MISSIONS LIST -->
+<div class="missions-grid">
+
+{% for m in missions %}
+  <div class="mission-card {{ m.status | lower }}">
+    <h3>{{ m.name }}</h3>
+
+    <span class="status {{ m.status | lower }}">
+      {{ m.status }}
+    </span>
+
+    <p><strong>Payload:</strong> {{ m.payload or "N/A" }}</p>
+  </div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>

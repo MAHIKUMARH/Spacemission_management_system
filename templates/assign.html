@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Assign Officer</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/super_ui.css') }}">
+</head>
+
+<body>
+
+<h2 class="page-title">🧑‍🚀 Assign Officer to Mission</h2>
+
+<form method="POST" style="text-align:center;">
+
+  <select name="officer_id" required>
+    <option value="">Select Free Officer</option>
+    {% for o in free_officers %}
+      <option value="{{ o.officer_id }}">{{ o.name }}</option>
+    {% endfor %}
+  </select>
+
+  <br><br>
+
+  <select name="mission_id" required>
+    <option value="">Select Mission</option>
+    {% for m in missions %}
+      <option value="{{ m.mission_id }}">{{ m.name }}</option>
+    {% endfor %}
+  </select>
+
+  <br><br>
+
+  <button type="submit" class="schedule">Assign Mission</button>
+
+</form>
+
+</body>
+</html>

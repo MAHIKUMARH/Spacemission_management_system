@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mission Control</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/super_ui.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="header">
+  <h1>🚀 Space Mission Control</h1>
+  <span>Role: {{ role }}</span>
+</div>
+
+<div class="card-container">
+
+  <a href="/missions" class="card">
+    <i class="fa-solid fa-rocket"></i>
+    <h3>Missions</h3>
+    <p>Upcoming • Ongoing • Completed</p>
+  </a>
+
+  <a href="/officers" class="card">
+    <i class="fa-solid fa-user-astronaut"></i>
+    <h3>Officers</h3>
+    <p>Past Records & Details</p>
+  </a>
+
+  <a href="/discoveries" class="card">
+    <i class="fa-solid fa-flask"></i>
+    <h3>Discoveries</h3>
+    <p>Mission Discoveries</p>
+  </a>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/super_ui.js') }}"></script>
+</body>
+</html>

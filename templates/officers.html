@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Officers</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/super_ui.css') }}">
+</head>
+
+<body>
+
+<div class="page-header">
+  <h1>🧑‍🚀 Mission Officers</h1>
+  <p>Manage officers, availability, and assignments</p>
+</div>
+
+<!-- ADD OFFICER -->
+<div class="glass-card add-officer">
+  <h2>➕ Add New Officer</h2>
+
+  <form method="POST" class="officer-form">
+    <input type="text" name="name" placeholder="Officer Name" required>
+    <input type="text" name="rank_name" placeholder="Rank" required>
+    <input type="text" name="specialization" placeholder="Specialization" required>
+
+    <button type="submit">Add Officer</button>
+  </form>
+</div>
+
+<!-- ASSIGN BUTTON -->
+<div style="text-align:center;">
+  <a href="/assign">
+    <button class="schedule">🛰️ Assign Officer to Mission</button>
+  </a>
+</div>
+
+<!-- OFFICERS GRID -->
+<div class="officers-grid">
+
+{% for o in officers %}
+  <div class="officer-card {{ o.status | lower }}">
+    <h3>{{ o.name }}</h3>
+
+    <span class="status {{ o.status | lower }}">
+      {{ o.status }}
+    </span>
+
+    <p><strong>Rank:</strong> {{ o.rank_name }}</p>
+    <p><strong>Specialization:</strong> {{ o.specialization }}</p>
+
+    <p class="mission-info">
+      <strong>Mission:</strong>
+      {{ o.mission if o.mission else "Not Assigned" }}
+    </p>
+  </div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>

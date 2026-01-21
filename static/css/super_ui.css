@@ -1,0 +1,274 @@
+body {
+  background: radial-gradient(circle at top,#0b1c2d,#02040a);
+  color: #eaf4ff;
+  font-family: Segoe UI;
+  margin: 0;
+}
+
+.header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  background: rgba(0,0,0,0.5);
+}
+
+.card-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 80px;
+}
+
+.card {
+  width: 260px;
+  height: 260px;
+  background: rgba(15,30,60,0.9);
+  border-radius: 20px;
+  text-align: center;
+  padding: 40px;
+  color: white;
+  text-decoration: none;
+  transition: 0.4s;
+}
+
+.card i {
+  font-size: 60px;
+  margin-bottom: 20px;
+  color: #00c6ff;
+}
+
+.card:hover {
+  transform: translateY(-15px) scale(1.05);
+  box-shadow: 0 0 30px #00c6ff;
+}
+
+.page-title {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.list-card {
+  width: 260px;
+  padding: 20px;
+  background: rgba(0,0,0,0.6);
+  border-radius: 15px;
+}
+
+.info-box {
+  text-align: center;
+  margin-top: 100px;
+  opacity: 0.8;
+}
+
+/* PAGE HEADER */
+.page-header {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.page-header p {
+  opacity: 0.7;
+}
+
+/* GLASS CARD */
+.glass-card {
+  background: rgba(20, 40, 70, 0.55);
+  backdrop-filter: blur(14px);
+  border-radius: 20px;
+  padding: 30px;
+  margin: 30px auto;
+  width: 80%;
+  box-shadow: 0 0 30px rgba(0,198,255,0.15);
+}
+
+/* ADD MISSION FORM */
+.mission-form {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.mission-form input,
+.mission-form select {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(0,0,0,0.4);
+  color: white;
+  min-width: 200px;
+}
+
+.mission-form button {
+  padding: 12px 25px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(90deg,#00c6ff,#0072ff);
+  color: black;
+}
+
+/* MISSIONS GRID */
+.missions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap: 25px;
+  width: 85%;
+  margin: 40px auto;
+}
+
+/* MISSION CARD */
+.mission-card {
+  padding: 25px;
+  border-radius: 18px;
+  background: rgba(0,0,0,0.6);
+  transition: 0.4s;
+  position: relative;
+}
+
+.mission-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 30px rgba(0,198,255,0.4);
+}
+
+.mission-card h3 {
+  margin-top: 0;
+}
+
+/* STATUS BADGE */
+.status {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+/* STATUS COLORS */
+.status.upcoming {
+  background: #ffb300;
+  color: black;
+}
+
+.status.ongoing {
+  background: #03a9f4;
+  color: black;
+}
+
+.status.completed {
+  background: #00c853;
+  color: black;
+}
+
+/* OFFICERS FORM */
+.officer-form {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.officer-form input {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(0,0,0,0.4);
+  color: white;
+  min-width: 200px;
+}
+
+/* OFFICERS GRID */
+.officers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap: 25px;
+  width: 85%;
+  margin: 40px auto;
+}
+
+/* OFFICER CARD */
+.officer-card {
+  padding: 25px;
+  border-radius: 18px;
+  background: rgba(0,0,0,0.6);
+  transition: 0.4s;
+  position: relative;
+}
+
+.officer-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 30px rgba(0,198,255,0.4);
+}
+
+/* STATUS COLORS */
+.officer-card.free {
+  border-left: 6px solid #00c853;
+}
+
+.officer-card.assigned {
+  border-left: 6px solid #ff5252;
+}
+
+.mission-info {
+  margin-top: 10px;
+  opacity: 0.85;
+}
+
+/* DISCOVERIES FORM */
+.discovery-form {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.discovery-form input,
+.discovery-form select {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(0,0,0,0.4);
+  color: white;
+  min-width: 220px;
+}
+
+/* DISCOVERIES GRID */
+.discoveries-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+  gap: 25px;
+  width: 85%;
+  margin: 40px auto;
+}
+
+/* DISCOVERY CARD */
+.discovery-card {
+  padding: 25px;
+  border-radius: 18px;
+  background: rgba(0,0,0,0.6);
+  transition: 0.4s;
+  position: relative;
+  border-left: 6px solid #03a9f4;
+}
+
+.discovery-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 30px rgba(3,169,244,0.5);
+}
+
+.discovery-card h3 {
+  margin-top: 0;
+}
+
+.discovery-card .date {
+  margin-top: 10px;
+  opacity: 0.7;
+  font-size: 14px;
+}
